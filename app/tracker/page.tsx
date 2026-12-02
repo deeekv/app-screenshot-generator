@@ -13,7 +13,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const revalidate = 60;
+// Build on every visit. A cached page (ISR) or cached Sheet response can sit
+// unchanged for days while nobody opens the tracker, and the first visitor
+// would then get that old copy, shown as "Not live".
+export const dynamic = "force-dynamic";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 const TIME_ZONE = "Asia/Kolkata";

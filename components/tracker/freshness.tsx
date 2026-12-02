@@ -7,10 +7,10 @@ type FreshnessProps =
   | { status: "ok"; source: "sheet" | "sample"; generatedAt: string }
   | { status: "error" | "unconfigured" };
 
-// Matches the page's revalidate window, so each refresh can bring new rows.
+// The page reads the Sheet fresh on each request, so this is just the poll rate.
 const REFRESH_MS = 60_000;
-// Page and data caches can each serve a copy up to a minute old, so allow a
-// few refresh cycles before calling the data stale.
+// Allow a few missed refreshes (asleep laptop, flaky network) before calling
+// the data stale.
 const STALE_MS = 5 * 60_000;
 const CHECK_MS = 15_000;
 // A refresh can bring these back to live; missing env vars need a redeploy.

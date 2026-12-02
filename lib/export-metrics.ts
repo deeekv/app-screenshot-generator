@@ -63,7 +63,8 @@ export async function loadExportMetrics(): Promise<ExportMetricsResult> {
   try {
     const url = new URL(webhookUrl);
     url.searchParams.set("readToken", readToken);
-    const response = await fetch(url, { next: { revalidate: 60 } });
+    // No cache: generatedAt must mean "read from the Sheet just now".
+    const response = await fetch(url, { cache: "no-store" });
     const result = (await response.json().catch(() => null)) as {
       ok?: boolean;
       rows?: unknown;
